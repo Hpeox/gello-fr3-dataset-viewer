@@ -1,0 +1,53 @@
+:root {
+  color-scheme: light;
+  --ink: #17212b;
+  --muted: #66717e;
+  --line: #d8dee6;
+  --panel: #ffffff;
+  --canvas: #f3f5f8;
+  --good: #18794e;
+  --bad: #b42318;
+  --warn: #9a6700;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+}
+body > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  background: #17212b;
+  color: white;
+}
+h1, h2, p { margin-top: 0; }
+.eyebrow { margin-bottom: .25rem; color: #a9b8c8; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+.status { border-radius: 999px; padding: .4rem .8rem; font-weight: 700; text-transform: uppercase; font-size: .78rem; }
+.status-success { background: #d8f3e6; color: var(--good); }
+.status-failed { background: #fee4e2; color: var(--bad); }
+main { max-width: 1500px; margin: 0 auto; padding: 1.5rem; }
+.panel { margin-bottom: 1.25rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: 0 3px 14px rgba(23, 33, 43, .05); }
+.metadata dl { display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr; gap: .45rem 1rem; margin: 0; }
+dt { color: var(--muted); font-weight: 600; }
+dd { margin: 0; overflow-wrap: anywhere; }
+.errors { border-left: 5px solid var(--bad); }
+.warnings { border-left: 5px solid var(--warn); }
+.asset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1rem; }
+.asset-grid.single { grid-template-columns: 1fr; }
+figure { margin: 0; min-width: 0; }
+figcaption { margin-bottom: .5rem; font-weight: 700; }
+img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: white; }
+.trajectory { max-width: 1100px; margin: 0 auto; }
+@media (max-width: 680px) {
+  body > header { padding: 1rem; }
+  main { padding: .75rem; }
+  .asset-grid { grid-template-columns: 1fr; }
+  .metadata dl { grid-template-columns: 1fr; }
+  dt { margin-top: .5rem; }
+}

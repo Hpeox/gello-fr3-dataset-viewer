@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ report.demo_id }} - DatasetViewer</title>
+  <link rel="stylesheet" href="assets/report.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">DatasetViewer static report</p>
+      <h1>{{ report.demo_id }}</h1>
+    </div>
+    <span class="status status-{{ report.status }}">{{ report.status }}</span>
+  </header>
+
+  <main>
+    <section class="panel metadata">
+      <h2>Metadata</h2>
+      <dl>
+        <dt>Source</dt><dd>{{ report.source.path }}</dd>
+        <dt>Task</dt><dd>{{ report.attrs.task_name | default("") }}</dd>
+        <dt>Instruction</dt><dd>{{ report.attrs.language_instruction | default("") }}</dd>
+        <dt>Steps</dt><dd>{{ report.attrs.total_steps | default("") }}</dd>
+        <dt>Nominal Hz</dt><dd>{{ report.attrs.nominal_hz | default("") }}</dd>
+        <dt>Success label</dt><dd>{{ report.attrs.success | default("") }}</dd>
+        <dt>Schema</dt><dd>{{ report.attrs.schema_version | default("") }}</dd>
+        <dt>Renderer</dt><dd>{{ report.renderer_version }}</dd>
+      </dl>
+    </section>
+
+    {% if report.errors %}
+    <section class="panel errors">
+      <h2>Errors</h2>
+      <ul>{% for item in report.errors %}<li>{{ item }}</li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+
+    {% if report.warnings %}
+    <section class="panel warnings">
+      <h2>Warnings</h2>
+      <ul>{% for item in report.warnings %}<li>{{ item }}</li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+
+    {% if report.status == "success" %}
+    <section class="panel">
+      <h2>Low-dimensional time series</h2>
+      <div class="asset-grid single">
+        {% for name, title in [
+          ("joint_q.svg", "Franka q vs GELLO gello_q"),
+          ("joint_dq.svg", "Franka dq"),
+          ("joint_torque.svg", "Joint torque"),
+          ("ft300s_wrench.svg", "FT300S wrench"),
+          ("gripper.svg", "Gripper mapped command, gPO, and gCU"),
+          ("force_resultant.svg", "Tactile force_resultant"),
+          ("ee_velocity.svg", "EE velocity")
+        ] %}
+        <figure>
+          <figcaption>{{ title }}</figcaption>
+          <img src="assets/{{ name }}" alt="{{ title }}" loading="lazy">
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Spatial contact sheets</h2>
+      <p>All sheets use the same {{ report.sample_indices | length }} sampled frame positions.</p>
+      <div class="asset-grid">
+        {% for name, title in [
+          ("rgb_top.webp", "RGB top"),
+          ("rgb_side.webp", "RGB side"),
+          ("rgb_wrist1.webp", "RGB wrist1"),
+          ("rgb_wrist2.webp", "RGB wrist2"),
+          ("depth_top.webp", "Depth top"),
+          ("depth_side.webp", "Depth side"),
+          ("depth_wrist1.webp", "Depth wrist1"),
+          ("depth_wrist2.webp", "Depth wrist2"),
+          ("tactile_rgb_pair.webp", "Tactile RGB left/right pairs")
+        ] %}
+        <figure>
+          <figcaption>{{ title }}</figcaption>
+          <a href="assets/{{ name }}"><img src="assets/{{ name }}" alt="{{ title }}" loading="lazy"></a>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Tactile force vector fields</h2>
+      <div class="asset-grid single">
+        <figure>
+          <figcaption>Left/right tactile force pairs</figcaption>
+          <a href="assets/tactile_force_pair.png"><img src="assets/tactile_force_pair.png" alt="Left and right tactile force pairs" loading="lazy"></a>
+        </figure>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>End-effector trajectory</h2>
+      <figure class="trajectory">
+        <a href="assets/ee_trajectory.png"><img src="assets/ee_trajectory.png" alt="End-effector trajectory" loading="lazy"></a>
+      </figure>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>

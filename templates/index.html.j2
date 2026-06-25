@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DatasetViewer</title>
+  <link rel="stylesheet" href="static/index.css">
+</head>
+<body>
+  <aside>
+    <header>
+      <h1>DatasetViewer</h1>
+      <p>{{ items | length }} demos · {{ counts.success }} success · {{ counts.unchanged }} unchanged · {{ counts.failed }} failed</p>
+      <input id="search" type="search" placeholder="Search demo, task, instruction, path" autocomplete="off">
+    </header>
+    <nav id="demo-list">
+      {% for item in items %}
+      <button
+        class="demo-item status-{{ item.status }}"
+        data-search="{{ (item.demo_id ~ ' ' ~ item.task_name ~ ' ' ~ item.language_instruction ~ ' ' ~ item.input_path) | lower }}"
+        data-report="{{ item.report_path }}"
+        type="button">
+        <span class="row"><strong>{{ item.demo_id }}</strong><span class="badge">{{ item.status }}</span></span>
+        <span class="task">{{ item.task_name }}</span>
+        {% if item.error %}<span class="error">{{ item.error }}</span>{% endif %}
+      </button>
+      {% endfor %}
+    </nav>
+  </aside>
+  <main>
+    <div id="empty-state">
+      <h2>Select a demo</h2>
+      <p>The report opens in this single-tab view.</p>
+    </div>
+    <iframe id="report-frame" title="Dataset report"></iframe>
+  </main>
+  <script src="static/index.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 # DatasetViewer
 
 DatasetViewer creates backend-free static inspection reports for DatasetBuilder
-HDF5 schema `v0.2`. Each Python renderer invocation processes exactly one HDF5
+HDF5 schema `v0.3`. Each Python renderer invocation processes exactly one HDF5
 file. Batch concurrency is provided only by the Bash wrapper launching
 independent renderer processes.
 
@@ -79,8 +79,9 @@ Each demo has an independent log and result JSON under
 
 Tactile RGB and tactile force reports keep the 5x5 sampled-frame layout. Within
 each sampled-frame cell, the left and right sensor views are placed side by
-side for direct comparison. Tactile image payloads are interpreted as BGR and
-converted to RGB during report rendering; the source HDF5 file is not changed.
+side for direct comparison. Tactile image payloads from
+`/observations/tactile_images/bgr` are interpreted as BGR and converted to RGB
+during report rendering; the source HDF5 file is not changed.
 
 The gripper report maps the normalized command with
 `mapped_command = (1 - command) * 255` and overlays it with `gPO` on a shared

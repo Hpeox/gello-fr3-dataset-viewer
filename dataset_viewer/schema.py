@@ -1,4 +1,4 @@
-"""Validation for the DatasetBuilder HDF5 v0.2 contract."""
+"""Validation for the DatasetBuilder HDF5 v0.3 contract."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import h5py
 import numpy as np
 
 
-SCHEMA_VERSION = "v0.2"
+SCHEMA_VERSION = "v0.3"
 REQUIRED_ATTRS = (
     "demo_id",
     "success",
@@ -43,7 +43,7 @@ DATASETS: dict[str, tuple[np.dtype[Any], tuple[Any, ...]]] = {
     "/observations/depth/top": (np.dtype("uint16"), ("T", 480, 640)),
     "/observations/depth/side": (np.dtype("uint16"), ("T", 480, 640)),
     "/observations/depth/wrist": (np.dtype("uint16"), ("T", 2, 480, 640)),
-    "/observations/tactile_images/rgb": (
+    "/observations/tactile_images/bgr": (
         np.dtype("uint8"),
         ("T", 2, 700, 400, 3),
     ),
@@ -155,7 +155,7 @@ def validate_hdf5(h5: h5py.File) -> ValidationResult:
             result.errors.append(f"{path} camera_names attr mismatch")
 
     for path in (
-        "/observations/tactile_images/rgb",
+        "/observations/tactile_images/bgr",
         "/observations/tactile/force",
         "/observations/tactile/force_norm",
         "/observations/tactile/force_resultant",

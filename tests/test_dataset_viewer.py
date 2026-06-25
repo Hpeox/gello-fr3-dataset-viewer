@@ -26,7 +26,7 @@ def make_hdf5(path: Path, total_steps: int = 2) -> None:
         h5.attrs["demo_id"] = path.stem
         h5.attrs["success"] = True
         h5.attrs["total_steps"] = total_steps
-        h5.attrs["schema_version"] = "v0.2"
+        h5.attrs["schema_version"] = "v0.3"
         h5.attrs["nominal_hz"] = 30.0
         h5.attrs["task_name"] = "test-task"
         h5.attrs["language_instruction"] = "Inspect the test demo"
@@ -49,7 +49,7 @@ def make_hdf5(path: Path, total_steps: int = 2) -> None:
             ["wrist1", "wrist2"], dtype=text_dtype
         )
         for dataset_path in (
-            "/observations/tactile_images/rgb",
+            "/observations/tactile_images/bgr",
             "/observations/tactile/force",
             "/observations/tactile/force_norm",
             "/observations/tactile/force_resultant",
@@ -72,14 +72,14 @@ def make_hdf5(path: Path, total_steps: int = 2) -> None:
         h5["/observations/robot_state/O_T_EE"][...] = transforms
 
 
-def test_schema_accepts_complete_v02_fixture(tmp_path):
+def test_schema_accepts_complete_v03_fixture(tmp_path):
     source = tmp_path / "demo.h5"
     make_hdf5(source)
     with h5py.File(source, "r") as h5:
         result = validate_hdf5(h5)
     assert result.ok
     assert result.errors == []
-    assert result.attrs["schema_version"] == "v0.2"
+    assert result.attrs["schema_version"] == "v0.3"
 
 
 def test_schema_rejects_missing_dataset_and_bad_transform(tmp_path):

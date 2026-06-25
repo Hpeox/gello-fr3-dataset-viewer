@@ -399,12 +399,12 @@ def _render_spatial(
         if sensor_axis is not None:
             values = values[:, sensor_axis]
         contact_sheet(values, indices, nominal_hz, assets_dir / filename)
-    tactile_rgb = read_sampled(
-        h5["/observations/tactile_images/rgb"],
+    tactile_bgr = read_sampled(
+        h5["/observations/tactile_images/bgr"],
         indices,
     )
     paired_contact_sheet(
-        tactile_rgb,
+        tactile_bgr,
         indices,
         nominal_hz,
         assets_dir / "tactile_rgb_pair.webp",
